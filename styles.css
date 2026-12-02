@@ -1,0 +1,22 @@
+#pendant-container {
+  all: initial !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 440px !important;
+  height: 340px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+}
+
+#pendant-container[data-pendant-hidden="true"] {
+  display: none !important;
+}
