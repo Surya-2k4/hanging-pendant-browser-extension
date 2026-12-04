@@ -1,8 +1,10 @@
 async function updateActionState(enabled) {
   await chrome.action.setBadgeText({ text: enabled ? "" : "OFF" });
-  await chrome.action.setBadgeBackgroundColor({ color: "#555555" });
+  await chrome.action.setBadgeBackgroundColor({ color: "#555e70" });
   await chrome.action.setTitle({
-    title: enabled ? "Hanging Pendant: On (click to hide)" : "Hanging Pendant: Off (click to show)"
+    title: enabled
+      ? "Hanging Spring Pendant (On — click to configure)"
+      : "Hanging Spring Pendant (Off — click to configure)"
   });
 }
 
@@ -38,24 +40,8 @@ chrome.runtime.onStartup.addListener(async () => {
   await updateActionState(Boolean(pendantEnabled));
 });
 
-chrome.action.onClicked.addListener(async (tab) => {
-  const { pendantEnabled = true } = await chrome.storage.local.get("pendantEnabled");
-  const nextState = !pendantEnabled;
-  await chrome.storage.local.set({ pendantEnabled: nextState });
-  await updateActionState(nextState);
-
-  if (nextState && tab?.id && tab.url && /^https?:\/\//i.test(tab.url)) {
-    try {
-      await chrome.scripting.insertCSS({
-        target: { tabId: tab.id },
-        files: ["styles.css"]
-      });
-      await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
-        files: ["content.js"]
-      });
-    } catch {
-      // Ignore restricted tabs
-    }
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === "local" && changes.pendantEnabled) {
+    updateActionState(Boolean(changes.pendantEnabled.newValue));
   }
 });

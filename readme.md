@@ -10,16 +10,20 @@ A lightweight Chrome Extension (Manifest V3) that hangs an interactive charm on 
 - **Half-Screen Pull & Upright Settle**: Grab and pull the pendant up to half of the viewport height (`window.innerHeight * 0.5`) and release to watch it rebound smoothly, swing naturally, and always settle upright in a straight vertical position.
 - **Isolated & CSP-Safe Rendering**: Uses a Shadow DOM (`#pendant-container`) with direct SVG styling so website CSS and `<base>` tags do not distort or hide the pendant, plus a data-URL fallback if strict CSP blocks `chrome-extension://` image URLs.
 - **Idle CPU Savings**: Automatically pauses `requestAnimationFrame` when settled straight at rest, when the tab is hidden, or when toggled off.
-- **Toolbar Toggle**: Click the extension action icon to show or hide the pendant across tabs (`OFF` badge displayed when hidden).
+- **Toolbar Popup Toggle**: Click the extension icon to open an interactive toggle popup with live `ON`/`OFF` status, charm preview, and current-tab availability notice (`OFF` badge displayed on the toolbar icon when hidden).
 
 ## Project Structure
 
 ```text
 hanging-pendant-extension/
-├── manifest.json   # Extension manifest (MV3), permissions, content script, and accessible charm resources
-├── background.js   # Service worker for toolbar toggling, badge state, and injecting into open tabs
+├── manifest.json   # Extension manifest (MV3), icons, popup, permissions, and accessible charm resources
+├── background.js   # Service worker for badge/title sync and injecting into open tabs
 ├── content.js      # Shadow DOM SVG setup, hanger & chain rendering, mouse-touch & drag physics loop
 ├── styles.css      # Fixed top-left container positioning and visibility state
+├── popup.html      # Extension popup markup
+├── popup.css       # Dark-gold popup styling and animated ON/OFF switch
+├── popup.js        # Popup toggle logic, charm preview fallback, and tab status check
+├── icons/          # Toolbar and extension page icons (16, 48, 128px)
 ├── charm.png       # Default transparent charm image
 └── readme.md       # Project documentation
 ```

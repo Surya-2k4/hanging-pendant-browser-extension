@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hanging Spring Pendant</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card" id="popup-card" data-state="on">
+      <header class="header">
+        <div class="brand">
+          <div class="emblem" aria-hidden="true">
+            <span class="emblem-ring"></span>
+            <img id="charm-preview" src="charm.png" alt="" />
+          </div>
+          <div class="brand-text">
+            <h1 class="title">Hanging Pendant</h1>
+            <p class="subtitle">Interactive tab charm</p>
+          </div>
+        </div>
+        <span class="status-pill" id="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-pill-text">ON</span>
+        </span>
+      </header>
+
+      <section class="control-box">
+        <div class="control-info">
+          <span class="control-label">Show on Tabs</span>
+          <span class="control-desc" id="control-desc">Visible at top-left of pages</span>
+        </div>
+
+        <button
+          type="button"
+          id="toggle-switch"
+          class="switch"
+          role="switch"
+          aria-checked="true"
+          aria-label="Toggle Hanging Pendant"
+        >
+          <span class="switch-label switch-label-on" aria-hidden="true">ON</span>
+          <span class="switch-label switch-label-off" aria-hidden="true">OFF</span>
+          <span class="switch-thumb" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <footer class="footer" id="tab-note">
+        <span class="note-dot" aria-hidden="true"></span>
+        <span id="tab-note-text">Touch or drag the pendant on the page</span>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
