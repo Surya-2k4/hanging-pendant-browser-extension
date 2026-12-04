@@ -1,14 +1,15 @@
 # Hanging Spring Pendant
 
-A lightweight Chrome Extension (Manifest V3) that hangs an interactive charm on a metallic chain from the top center of your browser tabs. Touch it with your cursor to nudge it in any direction, or grab and pull it to watch it swing and rebound.
+A lightweight Chrome Extension (Manifest V3) that hangs an interactive charm on an articulated metallic chain from the top-left corner of your browser tabs. Touch it with your cursor to nudge it in any direction, or grab and pull it down up to half the screen height and watch it swing and settle straight.
 
 ## Features
 
-- **Realistic Hanging Pendant**: Renders a metallic top mount, layered gold-link chain (with natural slack curve when pushed upward), jump ring clasp, and drop shadow.
+- **Top-Left Corner Placement**: Anchors cleanly near the top-left corner (`x = 115px`), comfortably inset from the edge so it never clips during swings.
+- **Realistic Hanger & Articulated Chain**: Features a beveled brass mounting plate with rivets, tapered collar, swivel O-ring, individual interlocking oval chain links along a flexing curve, teardrop pinch bail, jump ring, and drop shadow.
 - **Directional Mouse-Touch Physics**: Sweeping or nudging your cursor across the charm or chain pushes it in the direction of mouse movement and imparts natural rotational torque.
-- **Grab, Pull & Rebound**: Click and drag the charm sideways or downward (up to `65px` beyond its `105px` resting length) and release to watch it spring back and settle.
+- **Half-Screen Pull & Upright Settle**: Grab and pull the pendant up to half of the viewport height (`window.innerHeight * 0.5`) and release to watch it rebound smoothly, swing naturally, and always settle upright in a straight vertical position.
 - **Isolated & CSP-Safe Rendering**: Uses a Shadow DOM (`#pendant-container`) with direct SVG styling so website CSS and `<base>` tags do not distort or hide the pendant, plus a data-URL fallback if strict CSP blocks `chrome-extension://` image URLs.
-- **Idle CPU Savings**: Automatically pauses `requestAnimationFrame` when the pendant settles to rest, the tab is hidden, or the extension is toggled off.
+- **Idle CPU Savings**: Automatically pauses `requestAnimationFrame` when settled straight at rest, when the tab is hidden, or when toggled off.
 - **Toolbar Toggle**: Click the extension action icon to show or hide the pendant across tabs (`OFF` badge displayed when hidden).
 
 ## Project Structure
@@ -17,8 +18,8 @@ A lightweight Chrome Extension (Manifest V3) that hangs an interactive charm on 
 hanging-pendant-extension/
 ├── manifest.json   # Extension manifest (MV3), permissions, content script, and accessible charm resources
 ├── background.js   # Service worker for toolbar toggling, badge state, and injecting into open tabs
-├── content.js      # Shadow DOM SVG setup, charm image loader, mouse-touch & drag physics loop
-├── styles.css      # Fixed top-center container positioning and visibility state
+├── content.js      # Shadow DOM SVG setup, hanger & chain rendering, mouse-touch & drag physics loop
+├── styles.css      # Fixed top-left container positioning and visibility state
 ├── charm.png       # Default transparent charm image
 └── readme.md       # Project documentation
 ```
@@ -44,15 +45,17 @@ Replace `charm.png` in the project root with your own image. Keep the filename a
 
 > **Important:** `web_accessible_resources` in `manifest.json` only grants access to `charm.png`, `charm.svg`, `charm.webp`, and `charm.jpg`. Other filenames will not load. After replacing the image, click **Reload** on `chrome://extensions`.
 
-## Tuning Physics & Size
+## Tuning Physics & Position
 
-You can adjust the feel and dimensions at the top of `content.js`:
+You can adjust the placement, look, and feel at the top of `content.js`:
 
-- `REST_LENGTH` (`105`): Hanging chain length in pixels at rest.
+- `ANCHOR` (`{ x: 115, y: 12 }`): Top-left anchor offset from the left and top edges in pixels.
+- `REST_LENGTH` (`105`): Resting chain length in pixels.
 - `CHARM_SIZE` (`56`): Width and height of the charm image in pixels.
-- `MAX_STRETCH` (`65`): Maximum downward pull distance beyond `REST_LENGTH`.
-- `GRAVITY` (`0.42`) & `CHAIN_STIFFNESS` (`0.22`): Gravity pull and spring snap-back strength.
-- `AIR_DAMPING` (`0.976`): Controls how quickly swinging motion settles.
+- `LINK_COUNT` (`24`): Number of interlocking oval chain links rendered along the chain.
+- `getMaxChainLength()`: Extends maximum pull length up to half the viewport height (`window.innerHeight * 0.5`).
+- `GRAVITY` (`0.42`) & `CHAIN_STIFFNESS` (`0.075`): Gravity pull and elastic spring return strength.
+- `AIR_DAMPING` (`0.978`): Controls how quickly swinging motion settles.
 
 ## Permissions
 

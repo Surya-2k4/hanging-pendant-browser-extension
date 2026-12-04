@@ -2,10 +2,9 @@
   all: initial !important;
   position: fixed !important;
   top: 0 !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
+  left: 0 !important;
   width: 440px !important;
-  height: 340px !important;
+  height: 520px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
